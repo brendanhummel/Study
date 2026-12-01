@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121c18">
-    <meta name="description" content="A quiet study desk with a Pomodoro timer, Christmas hits, and chill lo-fi radio.">
+    <meta name="description" content="A quiet study desk with a focus timer, live radio, an AMPC verse of the day, and a quick read of the headlines.">
     <title>Study</title>
     <link rel="icon" type="image/svg+xml" href="study-icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="study.css">
     <script src="timer.js" defer></script>
+    <script src="daily.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#focus">Skip to the study tools</a>
@@ -23,6 +24,7 @@
       <nav class="site-nav" aria-label="Study tools">
         <a href="#timer">Focus timer</a>
         <a href="#radio">Radio</a>
+        <a href="#daily">Daily reading</a>
       </nav>
     </header>
 
@@ -100,6 +102,35 @@
           </article>
         </section>
       </div>
+
+      <section class="daily-reading" id="daily" aria-labelledby="daily-title">
+        <header class="daily-heading">
+          <p class="eyebrow panel-kicker"><span class="panel-index">03</span> Daily reading</p>
+          <h2 id="daily-title">The reading room</h2>
+        </header>
+
+        <div class="reading-grid">
+          <section class="verse-card panel" aria-labelledby="verse-title">
+            <p class="eyebrow">A moment of reflection</p>
+            <h3 id="verse-title">Verse of the day</h3>
+            <p class="reading-note">Amplified Bible, Classic Edition (AMPC)</p>
+            <div id="verse-content" aria-live="polite">
+              <p class="reading-note"><a href="https://www.biblegateway.com/votd/get/?format=html&amp;version=AMPC">Read the daily verse (AMPC) at Bible Gateway</a>.</p>
+            </div>
+            <p class="reading-credit">Powered by <a href="https://www.biblegateway.com/" rel="nofollow">BibleGateway.com</a></p>
+            <p class="reading-credit">Scripture quotations taken from the Amplified® Bible Classic (AMPC), Copyright © 1954, 1958, 1962, 1964, 1965, 1987 by The Lockman Foundation. Used by permission. <a href="https://www.lockman.org/">www.Lockman.org</a></p>
+          </section>
+
+          <section class="headlines-card panel" aria-labelledby="headlines-title">
+            <p class="eyebrow">The world at a glance</p>
+            <h3 id="headlines-title">Headlines</h3>
+            <p class="reading-note">From <a href="https://www.bbc.co.uk/news">BBC News</a></p>
+            <div id="headlines-content" aria-live="polite">
+              <p class="reading-note"><a href="https://www.bbc.com/news">Browse today’s headlines at BBC News</a>.</p>
+            </div>
+          </section>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer wrap">
