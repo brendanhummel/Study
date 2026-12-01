@@ -1,174 +1,110 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121c18">
+    <meta name="description" content="A quiet study desk with a Pomodoro timer, Christmas hits, and chill lo-fi radio.">
     <title>Study</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
-    />
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
-    <style>
-      .x-seg { display: flex; gap: 4px; padding: 4px; background: var(--fill-tertiary); border-radius: var(--r-m); margin: 0 0 16px; }
-      .x-seg button {
-        flex: 1 1 0; min-height: var(--tap); padding: 8px 12px; border: 0; border-radius: var(--r-s);
-        background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer;
-        transition: background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
-      }
-      .x-seg button[aria-selected="true"], .x-seg button[aria-pressed="true"] { background: var(--fill-primary-on); color: var(--text-primary); box-shadow: 0 0 0 1px var(--stroke-secondary); }
-      .x-mixes { display: grid; gap: 12px; align-content: start; }
-      .x-mix { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
-      .x-mix h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
-      .x-mix .x-mix__sub { margin: 0 0 18px; font: var(--type-small); color: var(--text-secondary); }
-      .x-station-player { display: block; width: 100%; border: 0; border-radius: var(--r-m); }
-      .x-station-link { display: inline-block; margin-top: 10px; font: var(--type-small); color: var(--text-secondary); text-decoration: underline; }
-      .x-timer { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
-      .x-timer h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
-      .x-timer__phase { margin: 0 0 16px; font: var(--type-small); color: var(--text-secondary); }
-      .x-timer__clock {
-        margin: 8px 0 4px; text-align: center; font-family: var(--sans); font-weight: var(--weight-medium);
-        font-size: clamp(64px, 14vw, 96px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
-        color: var(--text-primary);
-      }
-      .x-timer__mode { margin: 0 0 20px; text-align: center; font: var(--type-label); color: var(--text-secondary); }
-      .x-timer__bar { height: 4px; border-radius: var(--r-pill); background: var(--stroke-secondary); overflow: hidden; margin-bottom: 20px; }
-      .x-timer__bar span { display: block; height: 100%; width: 0; background: var(--fill-primary); transition: width 0.5s linear; }
-      .x-timer__ctrls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .x-timer__ctrls button {
-        min-height: 52px; border-radius: var(--r-m); border: 1px solid var(--stroke-primary);
-        background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); font-weight: var(--weight-medium); cursor: pointer;
-      }
-      .x-timer__ctrls button.x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
-      .x-timer__count { margin: 16px 0 0; text-align: center; font: var(--type-small); color: var(--text-secondary); }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="study-icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="study.css">
+    <script src="timer.js" defer></script>
   </head>
   <body>
-    <div class="page" id="top">
-      <main class="main">
-        <section class="hero">
-          <div class="hero__copy">
-            <h1>Study</h1>
-            <p class="hero__sub">Christmas hits, chill beats, and a timer for focus time.</p>
+    <a class="skip-link" href="#focus">Skip to the study tools</a>
+    <header class="site-header wrap" id="top">
+      <a class="wordmark" href="#top" aria-label="Study home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7c-2.3-1.8-5-2.3-9-1.8v12c4-.5 6.7 0 9 1.8 2.3-1.8 5-2.3 9-1.8v-12c-4-.5-6.7 0-9 1.8Zm0 0v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Study<span class="wordmark-dot">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Study tools">
+        <a href="#timer">Focus timer</a>
+        <a href="#radio">Radio</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="study-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dash" aria-hidden="true"></span> Your quiet corner</p>
+          <h1 id="study-title">Make space<br> to <em>focus.</em></h1>
+          <p class="hero-lede">Put on something good, set a timer, and give one thing your full attention.</p>
+          <a class="hero-link" href="#timer">Start a focus session <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="desk-picture">
+          <img src="study-desk.svg" width="560" height="340" alt="" fetchpriority="high">
+        </figure>
+      </section>
+
+      <div class="workbench" id="focus">
+        <section class="timer panel" id="timer" aria-labelledby="timer-title">
+          <p class="eyebrow panel-kicker"><span class="panel-index">01</span> The timer</p>
+          <h2 id="timer-title">Focus session</h2>
+          <p class="panel-intro">A block of focus, then a short break.</p>
+          <div class="presets" role="group" aria-label="Focus and break length in minutes">
+            <button type="button" data-focus="25" data-break="5" aria-pressed="true">25 / 5</button>
+            <button type="button" data-focus="50" data-break="10" aria-pressed="false">50 / 10</button>
           </div>
+          <div class="timer-face">
+            <p class="timer-clock" id="clock" role="timer" aria-live="off">25:00</p>
+            <p class="timer-mode" id="mode" aria-live="polite">Focus</p>
+          </div>
+          <div class="timer-progress" aria-hidden="true"><span id="bar"></span></div>
+          <div class="timer-actions">
+            <button class="start-button" id="startBtn" type="button">Start</button>
+            <button class="reset-button" id="resetBtn" type="button">Reset</button>
+          </div>
+          <div class="timer-postscript">
+            <p id="count" aria-live="polite">0 focus sessions done</p>
+            <span>A chime marks each switch.</span>
+          </div>
+          <noscript><p class="panel-intro">Turn on JavaScript to use the timer.</p></noscript>
         </section>
 
-        <section class="section" id="focus" data-nav="Focus">
-          <div class="head"><h2>Pick a station, press play, and focus.</h2></div>
-          <div class="pair">
-            <div class="x-mixes">
-              <article class="x-mix" id="mix-xmas">
+        <section class="radio" id="radio" aria-labelledby="radio-title">
+          <p class="eyebrow panel-kicker"><span class="panel-index">02</span> The radio</p>
+          <h2 id="radio-title">On the dial</h2>
+          <p class="panel-intro">Pick a station and play it here. Pause one before switching.</p>
+
+          <article class="station panel station--christmas" id="mix-xmas">
+            <div class="station-heading">
+              <span class="station-art" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M21 6v28M15 10l6 5 6-5M15 30l6-5 6 5M9 13l24 14M9 27l24-14M8 18l7-.5-2-6M33 22l-7 .5 2 6M9 22l7 .5-2 6M33 18l-7-.5 2-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="station-kicker">iHeart Christmas</p>
                 <h3>Christmas Hits</h3>
-                <p class="x-mix__sub">iHeart Christmas · holiday classics and current favorites</p>
-                <iframe class="x-station-player" title="iHeart Christmas radio player" src="https://www.iheart.com/live/iheart-christmas-4596/?embed=true" height="200" loading="lazy" allow="autoplay"></iframe>
-                <a class="x-station-link" href="https://www.iheart.com/live/iheart-christmas-4596/" target="_blank" rel="noopener">Open iHeart Christmas</a>
-              </article>
-              <article class="x-mix" id="mix-lofi">
-                <h3>Chill Lofi</h3>
-                <p class="x-mix__sub">Lofi Cafe · mellow hip-hop, soft jazz, and downtempo beats</p>
-                <iframe class="x-station-player" title="Lofi Cafe Chilling radio player" src="https://loficafe.net/embed/chilling?utm_source=embed&amp;utm_medium=iframe&amp;utm_campaign=station_embed" height="80" loading="lazy" allow="autoplay"></iframe>
-                <a class="x-station-link" href="https://loficafe.net/chilling" target="_blank" rel="noopener">Open Lofi Cafe</a>
-              </article>
+                <p class="station-description">Holiday classics and current favorites.</p>
+              </div>
             </div>
+            <iframe class="x-station-player" title="iHeart Christmas radio player" src="https://www.iheart.com/live/iheart-christmas-4596/?embed=true&amp;theme=dark" height="200" loading="lazy" allow="autoplay"></iframe>
+            <a class="station-link" href="https://www.iheart.com/live/iheart-christmas-4596/" target="_blank" rel="noopener">Open iHeart Christmas <span aria-hidden="true">↗</span></a>
+          </article>
 
-            <div class="x-timer" id="timer" aria-label="Focus timer">
-              <h3>Focus timer</h3>
-              <p class="x-timer__phase">Pomodoro: focus, then a short break. A chime marks each switch.</p>
-              <div class="x-seg" role="group" aria-label="Preset">
-                <button type="button" data-focus="25" data-break="5" aria-pressed="true">25 / 5</button>
-                <button type="button" data-focus="50" data-break="10" aria-pressed="false">50 / 10</button>
+          <article class="station panel station--lofi" id="mix-lofi">
+            <div class="station-heading">
+              <span class="station-art" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 20a8 8 0 0 1 8-8m0 16a8 8 0 0 0 8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="20" r="1" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <p class="station-kicker">Lofi Cafe</p>
+                <h3>Chill Lo-fi</h3>
+                <p class="station-description">Mellow hip-hop, soft jazz, and downtempo beats.</p>
               </div>
-              <p class="x-timer__clock" id="clock" role="timer" aria-live="off">25:00</p>
-              <p class="x-timer__mode" id="mode">Focus</p>
-              <div class="x-timer__bar" aria-hidden="true"><span id="bar"></span></div>
-              <div class="x-timer__ctrls">
-                <button type="button" class="x-primary" id="startBtn">Start</button>
-                <button type="button" id="resetBtn">Reset</button>
-              </div>
-              <p class="x-timer__count" id="count" aria-live="polite">0 focus sessions done</p>
             </div>
-          </div>
-          <p class="fineprint">Press Play on either station. Pause one before switching to the other.</p>
+            <iframe class="x-station-player" title="Lofi Cafe Chilling radio player" src="https://loficafe.net/embed/chilling?utm_source=embed&amp;utm_medium=iframe&amp;utm_campaign=station_embed" height="80" loading="lazy" allow="autoplay"></iframe>
+            <a class="station-link" href="https://loficafe.net/chilling" target="_blank" rel="noopener">Open Lofi Cafe <span aria-hidden="true">↗</span></a>
+          </article>
         </section>
-      </main>
-      <footer class="foot">
-        <p>Brendan's focus-time music.</p>
-        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
-      </footer>
-    </div>
-    <script src="hark.js"></script>
+      </div>
+    </main>
 
-    <script>
-      (function () {
-        // Timer
-        var focusMin = 25, breakMin = 5, phase = "focus", total = 25 * 60, left = total;
-        var running = false, endAt = 0, tick = null, done = 0, ctx = null;
-        var clock = document.getElementById("clock"), mode = document.getElementById("mode");
-        var bar = document.getElementById("bar"), startBtn = document.getElementById("startBtn");
-        var count = document.getElementById("count");
-        var presets = document.querySelectorAll("[data-focus]");
-
-        function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
-        function render() {
-          clock.textContent = fmt(left);
-          mode.textContent = phase === "focus" ? "Focus" : "Break";
-          bar.style.width = ((total - left) / total) * 100 + "%";
-          document.title = running ? fmt(left) + " · " + (phase === "focus" ? "Focus" : "Break") + " · Study" : "Study";
-        }
-        function chime() {
-          try {
-            ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-            if (ctx.state === "suspended") ctx.resume();
-            [660, 880, 990].forEach(function (f, i) {
-              var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.35;
-              o.type = "sine"; o.frequency.value = f;
-              g.gain.setValueAtTime(0.0001, t);
-              g.gain.exponentialRampToValueAtTime(0.25, t + 0.03);
-              g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-              o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.25);
-            });
-          } catch (e) {}
-        }
-        function setPhase(p) {
-          phase = p; total = (p === "focus" ? focusMin : breakMin) * 60; left = total;
-        }
-        function step() {
-          left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
-          if (left === 0) {
-            chime();
-            if (phase === "focus") { done++; count.textContent = done + " focus session" + (done === 1 ? "" : "s") + " done"; }
-            setPhase(phase === "focus" ? "break" : "focus");
-            endAt = Date.now() + left * 1000;
-          }
-          render();
-        }
-        function start() {
-          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-          if (ctx.state === "suspended") ctx.resume();
-          running = true; endAt = Date.now() + left * 1000;
-          tick = setInterval(step, 250);
-          startBtn.textContent = "Pause"; render();
-        }
-        function pause() {
-          running = false; clearInterval(tick);
-          startBtn.textContent = "Start"; render();
-        }
-        startBtn.addEventListener("click", function () { running ? pause() : start(); });
-        document.getElementById("resetBtn").addEventListener("click", function () {
-          pause(); setPhase("focus"); render();
-        });
-        Array.prototype.forEach.call(presets, function (b) {
-          b.addEventListener("click", function () {
-            Array.prototype.forEach.call(presets, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-            focusMin = +b.dataset.focus; breakMin = +b.dataset.break;
-            pause(); setPhase("focus"); render();
-          });
-        });
-        render();
-      })();
-    </script>
+    <footer class="site-footer wrap">
+      <p>Brendan’s study desk.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
   </body>
 </html>
