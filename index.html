@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="study.css">
     <script src="timer.js" defer></script>
     <script src="daily.js" defer></script>
+    <script src="weather.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#focus">Skip to the study tools</a>
@@ -39,6 +40,35 @@
         <figure class="desk-picture">
           <img src="study-desk.svg" width="560" height="340" alt="" fetchpriority="high">
         </figure>
+      </section>
+
+      <section class="conditions panel" aria-labelledby="conditions-title">
+        <div class="conditions-info">
+          <h2 class="eyebrow" id="conditions-title">Time &amp; weather</h2>
+          <p class="conditions-value"><time id="local-time">—</time><span aria-hidden="true">·</span><span id="weather-temperature">—</span></p>
+          <p class="reading-note" id="weather-place">Device time · No weather location selected</p>
+          <p class="reading-note" id="weather-detail" aria-live="polite"></p>
+        </div>
+        <div class="conditions-tools">
+          <div class="location-actions">
+            <button class="location-button" type="button" id="use-location" hidden>Use my location</button>
+            <button class="location-button" type="button" id="choose-city" aria-expanded="false" aria-controls="city-picker" hidden>Find a city</button>
+          </div>
+          <p class="reading-credit"><a href="https://open-meteo.com/">Weather by Open-Meteo</a></p>
+        </div>
+        <div class="city-picker" id="city-picker" hidden>
+          <form class="city-form" id="city-form">
+            <label for="city-query">City or postal code</label>
+            <input id="city-query" type="search" placeholder="e.g. Chapin, SC" minlength="2" maxlength="80" required>
+            <button class="location-button" type="submit">Search</button>
+          </form>
+          <p class="reading-note" id="city-status" role="status"></p>
+          <ul class="city-results" id="city-results" role="list"></ul>
+          <div class="city-foot">
+            <p class="reading-credit">Places by <a href="https://www.geonames.org/">GeoNames</a>. A chosen city is saved only in this browser.</p>
+            <button class="location-button" type="button" id="clear-location" hidden>Clear saved city</button>
+          </div>
+        </div>
       </section>
 
       <div class="workbench" id="focus">
@@ -124,7 +154,7 @@
           <section class="headlines-card panel" aria-labelledby="headlines-title">
             <p class="eyebrow">The world at a glance</p>
             <h3 id="headlines-title">Headlines</h3>
-            <p class="reading-note">From <a href="https://www.bbc.co.uk/news">BBC News</a></p>
+            <p class="reading-note">Headlines and short summaries from <a href="https://www.bbc.co.uk/news">BBC News</a>.</p>
             <div id="headlines-content" aria-live="polite">
               <p class="reading-note"><a href="https://www.bbc.com/news">Browse today’s headlines at BBC News</a>.</p>
             </div>

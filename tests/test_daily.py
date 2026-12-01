@@ -17,8 +17,8 @@ def verse_fixture(**options):
     return json.dumps({'votd': item | options})
 
 
-def feed_fixture(*items):
-    rows = ''.join(f'<item><title>{escape(headline)}</title><link>{escape(url)}</link><pubDate>{stamp}</pubDate></item>'
+def feed_fixture(*items, description='Short source summary.'):
+    rows = ''.join(f'<item><title>{escape(headline)}</title><link>{escape(url)}</link><pubDate>{stamp}</pubDate><description>{escape(description)}</description></item>'
                    for headline, url, stamp in items)
     return f'<rss><channel><title>BBC News</title>{rows}</channel></rss>'
 
@@ -42,6 +42,9 @@ class DailyBuildTest(unittest.TestCase):
             ('Second title', 'https://www.bbc.com/news/articles/example2', stamp)), NOW)
         self.assertEqual([row['headline'] for row in actual['items']], ['First & original title', 'Second title'])
         self.assertEqual(actual['items'][0]['url'], BBC)
+        self.assertEqual(actual['items'][0]['summary'], 'Short source summary.')
+        duplicate_description = news_from(feed_fixture(('Title', BBC, stamp), description='Title'), NOW)
+        self.assertNotIn('summary', duplicate_description['items'][0])
         with self.assertRaises(ValueError):
             news_from(feed_fixture(), NOW)
 

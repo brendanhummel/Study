@@ -18,7 +18,7 @@ NEWS_URLS = {
     'technology': 'https://feeds.bbci.co.uk/news/technology/rss.xml',
 }
 PUBLISHED = 'https://brendanhummel.github.io/study/daily.json'
-SITE_FILES = ('index.html', 'study.css', 'timer.js', 'daily.js', 'study-desk.svg', 'study-icon.svg')
+SITE_FILES = ('index.html', 'study.css', 'timer.js', 'daily.js', 'weather.js', 'study-desk.svg', 'study-icon.svg')
 MAX_BODY = 2 * 1024 * 1024
 
 
@@ -71,7 +71,11 @@ def news_from(raw, now):
         if not now - timedelta(hours=48) <= published <= now + timedelta(hours=1):
             continue
         seen.add(path)
-        rows.append({'headline': headline, 'url': link, 'publishedAt': published.isoformat(timespec='seconds')})
+        row = {'headline': headline, 'url': link, 'publishedAt': published.isoformat(timespec='seconds')}
+        summary = ' '.join((item.findtext('description') or '').split())
+        if summary and summary != headline and len(summary) <= 400:
+            row['summary'] = summary
+        rows.append(row)
         if len(rows) == 9:  # Extra candidates let the page de-duplicate overlapping feeds.
             break
     if not rows:

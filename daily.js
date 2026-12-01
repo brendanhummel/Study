@@ -73,7 +73,17 @@
           if (seen.has(identity)) continue;
           seen.add(identity);
           const row = element('li');
-          row.append(link(item.headline, url.href));
+          const text = element('div');
+          text.append(element('h5', item.headline));
+          if (typeof item.summary === 'string' && item.summary.trim() && item.summary.length <= 400) {
+            text.append(element('p', item.summary, 'headline-summary'));
+          }
+          const source = link('Source ↗', url.href);
+          source.className = 'headline-source';
+          source.target = '_blank';
+          source.rel = 'noopener';
+          source.setAttribute('aria-label', `Source: ${item.headline} (opens in a new tab)`);
+          row.append(text, source);
           list.append(row);
           if (list.childElementCount >= 3) break;
         }
