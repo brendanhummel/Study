@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-seg { display: flex; gap: 4px; padding: 4px; background: var(--fill-tertiary); border-radius: var(--r-m); margin: 0 0 16px; }
+      .x-seg button {
+        flex: 1 1 0; min-height: var(--tap); padding: 8px 12px; border: 0; border-radius: var(--r-s);
+        background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer;
+        transition: background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+      }
+      .x-seg button[aria-selected="true"], .x-seg button[aria-pressed="true"] { background: var(--fill-primary-on); color: var(--text-primary); box-shadow: 0 0 0 1px var(--stroke-secondary); }
+      .x-mixes { display: grid; gap: 12px; align-content: start; }
+      .x-mix { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
+      .x-mix h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
+      .x-mix .x-mix__sub { margin: 0 0 18px; font: var(--type-small); color: var(--text-secondary); }
+      .x-play {
+        display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px;
+        padding: 12px 20px; border-radius: var(--r-m); background: var(--fill-primary); color: var(--text-primary-on);
+        font: var(--type-body); font-weight: var(--weight-medium); text-decoration: none; box-sizing: border-box;
+        transition: opacity var(--dur-quick) var(--ease-out);
+      }
+      .x-play:hover { opacity: 0.88; }
+      .x-play:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
+      .x-play svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+      .x-timer { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
+      .x-timer h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
+      .x-timer__phase { margin: 0 0 16px; font: var(--type-small); color: var(--text-secondary); }
+      .x-timer__clock {
+        margin: 8px 0 4px; text-align: center; font-family: var(--sans); font-weight: var(--weight-medium);
+        font-size: clamp(64px, 14vw, 96px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+        color: var(--text-primary);
+      }
+      .x-timer__mode { margin: 0 0 20px; text-align: center; font: var(--type-label); color: var(--text-secondary); }
+      .x-timer__bar { height: 4px; border-radius: var(--r-pill); background: var(--stroke-secondary); overflow: hidden; margin-bottom: 20px; }
+      .x-timer__bar span { display: block; height: 100%; width: 0; background: var(--fill-primary); transition: width 0.5s linear; }
+      .x-timer__ctrls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .x-timer__ctrls button {
+        min-height: 52px; border-radius: var(--r-m); border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); font-weight: var(--weight-medium); cursor: pointer;
+      }
+      .x-timer__ctrls button.x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-timer__count { margin: 16px 0 0; text-align: center; font: var(--type-small); color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <h1>Study</h1>
+            <p class="hero__sub">Two mixes for focus time. Ad-free with Apple Music.</p>
+          </div>
+        </section>
+
+        <section class="section" id="focus" data-nav="Focus">
+          <div class="head"><h2>Pick a mix, press play, and focus.</h2></div>
+          <div class="pair">
+            <div class="x-mixes">
+              <article class="x-mix" id="mix-xmas">
+                <h3>Christmas Hits</h3>
+                <p class="x-mix__sub">Apple Music Christmas · ~100 songs · Mariah Carey, Wham!, Ariana Grande, Kelly Clarkson, Sabrina Carpenter and more</p>
+                <iframe class="x-embed" src="https://embed.music.apple.com/us/playlist/christmas-hits/pl.6ea68024aeae49ca9e81eaac6ef929cf" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;overflow:hidden;border-radius:10px;margin:12px 0;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
+                <a class="x-play" href="https://music.apple.com/us/playlist/christmas-hits/pl.6ea68024aeae49ca9e81eaac6ef929cf" target="_blank" rel="noopener" aria-label="Play Christmas Hits in Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Play in Apple Music</a>
+              </article>
+              <article class="x-mix" id="mix-lofi">
+                <h3>Lofi Chill</h3>
+                <p class="x-mix__sub">Apple Music Chill · mellow lo-fi and chillhop beats · 250 songs, ~9.5 hours</p>
+                <iframe class="x-embed" src="https://embed.music.apple.com/us/playlist/lo-fi-chill/pl.1d5ead185d8a4a9089f3b952770b762c" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;overflow:hidden;border-radius:10px;margin:12px 0;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
+                <a class="x-play" href="https://music.apple.com/us/playlist/lo-fi-chill/pl.1d5ead185d8a4a9089f3b952770b762c" target="_blank" rel="noopener" aria-label="Play Lofi Chill in Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Play in Apple Music</a>
+              </article>
+            </div>
+
+            <div class="x-timer" id="timer" aria-label="Focus timer">
+              <h3>Focus timer</h3>
+              <p class="x-timer__phase">Pomodoro: focus, then a short break. A chime marks each switch.</p>
+              <div class="x-seg" role="group" aria-label="Preset">
+                <button type="button" data-focus="25" data-break="5" aria-pressed="true">25 / 5</button>
+                <button type="button" data-focus="50" data-break="10" aria-pressed="false">50 / 10</button>
+              </div>
+              <p class="x-timer__clock" id="clock" role="timer" aria-live="off">25:00</p>
+              <p class="x-timer__mode" id="mode">Focus</p>
+              <div class="x-timer__bar" aria-hidden="true"><span id="bar"></span></div>
+              <div class="x-timer__ctrls">
+                <button type="button" class="x-primary" id="startBtn">Start</button>
+                <button type="button" id="resetBtn">Reset</button>
+              </div>
+              <p class="x-timer__count" id="count" aria-live="polite">0 focus sessions done</p>
+            </div>
+          </div>
+          <p class="fineprint">Sign in to Apple Music in a player for full songs, ad-free with your subscription. Or tap Play in Apple Music to use the app.</p>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Brendan's focus-time music.</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        // Timer
+        var focusMin = 25, breakMin = 5, phase = "focus", total = 25 * 60, left = total;
+        var running = false, endAt = 0, tick = null, done = 0, ctx = null;
+        var clock = document.getElementById("clock"), mode = document.getElementById("mode");
+        var bar = document.getElementById("bar"), startBtn = document.getElementById("startBtn");
+        var count = document.getElementById("count");
+        var presets = document.querySelectorAll("[data-focus]");
+
+        function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+        function render() {
+          clock.textContent = fmt(left);
+          mode.textContent = phase === "focus" ? "Focus" : "Break";
+          bar.style.width = ((total - left) / total) * 100 + "%";
+          document.title = running ? fmt(left) + " · " + (phase === "focus" ? "Focus" : "Break") + " · Study" : "Study";
+        }
+        function chime() {
+          try {
+            ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+            if (ctx.state === "suspended") ctx.resume();
+            [660, 880, 990].forEach(function (f, i) {
+              var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.35;
+              o.type = "sine"; o.frequency.value = f;
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.25, t + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+              o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.25);
+            });
+          } catch (e) {}
+        }
+        function setPhase(p) {
+          phase = p; total = (p === "focus" ? focusMin : breakMin) * 60; left = total;
+        }
+        function step() {
+          left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+          if (left === 0) {
+            chime();
+            if (phase === "focus") { done++; count.textContent = done + " focus session" + (done === 1 ? "" : "s") + " done"; }
+            setPhase(phase === "focus" ? "break" : "focus");
+            endAt = Date.now() + left * 1000;
+          }
+          render();
+        }
+        function start() {
+          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === "suspended") ctx.resume();
+          running = true; endAt = Date.now() + left * 1000;
+          tick = setInterval(step, 250);
+          startBtn.textContent = "Pause"; render();
+        }
+        function pause() {
+          running = false; clearInterval(tick);
+          startBtn.textContent = "Start"; render();
+        }
+        startBtn.addEventListener("click", function () { running ? pause() : start(); });
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          pause(); setPhase("focus"); render();
+        });
+        Array.prototype.forEach.call(presets, function (b) {
+          b.addEventListener("click", function () {
+            Array.prototype.forEach.call(presets, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            focusMin = +b.dataset.focus; breakMin = +b.dataset.break;
+            pause(); setPhase("focus"); render();
+          });
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
