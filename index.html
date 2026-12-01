@@ -24,15 +24,8 @@
       .x-mix { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
       .x-mix h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
       .x-mix .x-mix__sub { margin: 0 0 18px; font: var(--type-small); color: var(--text-secondary); }
-      .x-play {
-        display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px;
-        padding: 12px 20px; border-radius: var(--r-m); background: var(--fill-primary); color: var(--text-primary-on);
-        font: var(--type-body); font-weight: var(--weight-medium); text-decoration: none; box-sizing: border-box;
-        transition: opacity var(--dur-quick) var(--ease-out);
-      }
-      .x-play:hover { opacity: 0.88; }
-      .x-play:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
-      .x-play svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+      .x-station-player { display: block; width: 100%; border: 0; border-radius: var(--r-m); }
+      .x-station-link { display: inline-block; margin-top: 10px; font: var(--type-small); color: var(--text-secondary); text-decoration: underline; }
       .x-timer { background: var(--fill-tertiary); border-radius: var(--r-l); padding: clamp(20px, 3vw, 28px); }
       .x-timer h3 { margin: 0 0 4px; font: var(--type-heading); color: var(--text-primary); }
       .x-timer__phase { margin: 0 0 16px; font: var(--type-small); color: var(--text-secondary); }
@@ -59,7 +52,7 @@
         <section class="hero">
           <div class="hero__copy">
             <h1>Study</h1>
-            <p class="hero__sub">Two stations for focus time. Free, ad-free, no sign-in.</p>
+            <p class="hero__sub">Christmas hits, chill beats, and a timer for focus time.</p>
           </div>
         </section>
 
@@ -68,16 +61,16 @@
           <div class="pair">
             <div class="x-mixes">
               <article class="x-mix" id="mix-xmas">
-                <h3>Christmas Lounge</h3>
-                <p class="x-mix__sub">SomaFM · chilled holiday grooves and classic winter lounge · commercial-free, no sign-in</p>
-                <audio class="x-audio" controls preload="none" playsinline data-ch="christmas" style="width:100%;margin:12px 0;"><source src="https://ice2.somafm.com/christmas-128-aac" type="audio/aac"><source src="https://ice4.somafm.com/christmas-128-aac" type="audio/mp4"><source src="https://ice6.somafm.com/christmas-256-mp3" type="audio/mpeg"></audio>
-                <a class="x-play" href="https://somafm.com/player24/station/christmas" target="_blank" rel="noopener" aria-label="Open Christmas Lounge on SomaFM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>See what's playing</a>
+                <h3>Christmas Hits</h3>
+                <p class="x-mix__sub">iHeart Christmas · holiday classics and current favorites</p>
+                <iframe class="x-station-player" title="iHeart Christmas radio player" src="https://www.iheart.com/live/iheart-christmas-4596/?embed=true" height="200" loading="lazy" allow="autoplay"></iframe>
+                <a class="x-station-link" href="https://www.iheart.com/live/iheart-christmas-4596/" target="_blank" rel="noopener">Open iHeart Christmas</a>
               </article>
               <article class="x-mix" id="mix-lofi">
-                <h3>Fluid</h3>
-                <p class="x-mix__sub">SomaFM · instrumental hip-hop, future soul and chill beats · commercial-free, no sign-in</p>
-                <audio class="x-audio" controls preload="none" playsinline data-ch="fluid" style="width:100%;margin:12px 0;"><source src="https://ice2.somafm.com/fluid-128-aac" type="audio/aac"><source src="https://ice4.somafm.com/fluid-128-aac" type="audio/mp4"><source src="https://ice6.somafm.com/fluid-128-mp3" type="audio/mpeg"></audio>
-                <a class="x-play" href="https://somafm.com/player24/station/fluid" target="_blank" rel="noopener" aria-label="Open Fluid on SomaFM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>See what's playing</a>
+                <h3>Chill Lofi</h3>
+                <p class="x-mix__sub">Lofi Cafe · mellow hip-hop, soft jazz, and downtempo beats</p>
+                <iframe class="x-station-player" title="Lofi Cafe Chilling radio player" src="https://loficafe.net/embed/chilling?utm_source=embed&amp;utm_medium=iframe&amp;utm_campaign=station_embed" height="80" loading="lazy" allow="autoplay"></iframe>
+                <a class="x-station-link" href="https://loficafe.net/chilling" target="_blank" rel="noopener">Open Lofi Cafe</a>
               </article>
             </div>
 
@@ -98,7 +91,7 @@
               <p class="x-timer__count" id="count" aria-live="polite">0 focus sessions done</p>
             </div>
           </div>
-          <p class="fineprint">Streams from SomaFM, listener-supported commercial-free radio. Live stations, so press play and it picks up mid-song.</p>
+          <p class="fineprint">Press Play on either station. Pause one before switching to the other.</p>
         </section>
       </main>
       <footer class="foot">
@@ -107,9 +100,6 @@
       </footer>
     </div>
     <script src="hark.js"></script>
-<script>
-document.querySelectorAll('audio.x-audio').forEach(function(a){a.addEventListener('play',function(){document.querySelectorAll('audio.x-audio').forEach(function(b){if(b!==a)b.pause();});});});
-</script>
 
     <script>
       (function () {
